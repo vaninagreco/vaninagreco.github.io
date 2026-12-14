@@ -6,10 +6,10 @@
 <title>AI agent walkthrough</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="A step-by-step walkthrough prototype of an AI agent chat panel inside a creator-marketing platform, shown on skeleton UI screens. Viewers click Next and Back to see each step of the conversation, with numbered pins and explanation cards beside the screen. Presentation-style case study demo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/poppins-500-normal.woff" as="font" type="font/woff" crossorigin>
 <style>
+/* Self-hosted Poppins from the site; one 500 file covers the 500-600 range so headings don't get faux bold */
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500 600;font-display:swap;src:url("../fonts/poppins-500-normal.woff") format("woff")}
 :root{
   /* Cohley tokens (figma-export.json) */
   --c-primary:#4a4ea2; --c-primary-120:#3b3e82; --c-primary-10:#e9eafa;
@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff;color-scheme:light}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--n100);-webkit-font-smoothing:antialiased}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--n100);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 /* ---------- Layout ---------- */
@@ -174,14 +174,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .intro.off{opacity:0;pointer-events:none;visibility:hidden}
 .intro .ic{max-width:520px;background:#fff;border:1.5px solid var(--p-violet);box-shadow:8px 8px 0 var(--p-lavender);border-radius:4px;padding:28px}
 .eyebrow{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;color:var(--p-violet)}
-.intro h2{font-family:Poppins,Inter,sans-serif;font-weight:600;font-size:26px;line-height:1.2;color:var(--p-violet);margin:8px 0 18px}
+.intro h2{font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:26px;line-height:1.2;color:var(--p-violet);margin:8px 0 18px}
 .intro dl{display:grid;gap:14px}
 .intro dt{font-weight:700;color:var(--p-violet);font-size:15px}
 .intro dd{font-size:15px;line-height:1.55;color:var(--n90);margin-top:2px}
 .intro .hint{margin-top:18px;font-size:14px;color:var(--p-violet)}
 
 /* ---------- Pins & explanation card ---------- */
-.pin{position:absolute;z-index:20;width:28px;height:28px;border-radius:50%;background:var(--p-violet);color:#fff;font:600 13px/28px Poppins,Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px var(--p-lavender);animation:pop .35s ease both;pointer-events:none}
+.pin{position:absolute;z-index:20;width:28px;height:28px;border-radius:50%;background:var(--p-violet);color:#fff;font:600 13px/28px Poppins,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px var(--p-lavender);animation:pop .35s ease both;pointer-events:none}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 .progress{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .progress .lbl{font-size:13px;font-weight:600;color:var(--p-violet);letter-spacing:.3px}
@@ -191,8 +191,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .bar i.cur{background:var(--p-violet)}
 .card{background:#fff;border:1.5px solid var(--p-violet);box-shadow:8px 8px 0 var(--p-lavender);border-radius:4px;overflow:hidden;animation:in .35s ease both}
 .card .top{display:flex;gap:12px;padding:18px 18px 14px;border-bottom:1px solid var(--p-lavender)}
-.card .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--p-violet);color:#fff;font:600 14px/30px Poppins,Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px var(--p-lavender)}
-.card h3{font-family:Poppins,Inter,sans-serif;font-weight:600;font-size:19px;line-height:1.3;color:var(--p-violet)}
+.card .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--p-violet);color:#fff;font:600 14px/30px Poppins,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px var(--p-lavender)}
+.card h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:19px;line-height:1.3;color:var(--p-violet)}
 .card .tagline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--n90)}
 .card .tag{background:var(--p-lavender-10);border:1px solid var(--p-lavender);color:var(--p-violet);font-weight:600;letter-spacing:.6px;text-transform:uppercase;font-size:11px;border-radius:3px;padding:2px 7px}
 .card .bd{padding:14px 18px;font-size:15px;line-height:1.6;color:var(--n100)}
@@ -200,7 +200,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .card .why b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--p-violet);margin-bottom:4px}
 .card .why p{font-size:14.5px;line-height:1.55;color:var(--n100)}
 .card .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px 16px;border-top:1px solid var(--p-lavender)}
-.card .stats strong{display:block;font:600 28px/1.1 Poppins,Inter,sans-serif;color:var(--p-violet)}
+.card .stats strong{display:block;font:600 28px/1.1 Poppins,system-ui,sans-serif;color:var(--p-violet)}
 .card .stats span{font-size:13px;line-height:1.4;color:var(--n90)}
 .ph-text{color:var(--n60);font-style:italic}
 .nav .btn{border-radius:6px;padding:11px 18px;font-weight:600;font-size:15px;min-height:44px;transition:background .2s,opacity .2s}
